@@ -1,4 +1,4 @@
-# 💡 lighting-agent-tools
+# 💡 patchbay
 
 **Let a coding agent work on your lighting show in the Capture visualiser and grandMA3 onPC.**
 
@@ -57,8 +57,8 @@ The scripts also run from the command line: `caex_peer.py`, `capture_read.py`, `
 
 1. **Clone the repo and link the skills** into your agent's skills folder:
    ```bash
-   git clone https://github.com/Flolight/lighting-agent-tools.git
-   cd lighting-agent-tools
+   git clone https://github.com/Flolight/patchbay.git
+   cd patchbay
    ln -s "$PWD/skills/capture-visualiser" ~/.kiro/skills/     # Kiro
    ln -s "$PWD/skills/grandma3-onpc"      ~/.kiro/skills/
    # Claude Code: use ~/.claude/skills/ instead
@@ -69,7 +69,7 @@ The scripts also run from the command line: `caex_peer.py`, `capture_read.py`, `
      "mcpServers": {
        "capture": {
          "command": "uv",
-         "args": ["run", "--quiet", "--script", "/absolute/path/to/lighting-agent-tools/skills/capture-visualiser/scripts/capture_mcp.py"]
+         "args": ["run", "--quiet", "--script", "/absolute/path/to/patchbay/skills/capture-visualiser/scripts/capture_mcp.py"]
        }
      }
    }
