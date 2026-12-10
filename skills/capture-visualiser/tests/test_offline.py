@@ -2,7 +2,7 @@
 """Offline tests: a fake Capture that reproduces the CAEX behaviour observed on Capture 2026.1.8
 (10 Dec 2026), plus the file readers and the import-file checks. Standard library only.
 
-Run: python3 -m unittest discover -s ~/.kiro/skills/capture-visualiser/tests -v
+Run: python3 -m unittest discover -s skills/capture-visualiser/tests -v
 """
 from __future__ import annotations
 

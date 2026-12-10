@@ -6,7 +6,7 @@
 """MCP server for the Capture visualiser (capture.se), over CITP/CAEX plus Capture's export files,
 with a Capture <-> grandMA3 sync check.
 
-Run: uv run --script ~/.kiro/skills/capture-visualiser/scripts/capture_mcp.py   (stdio)
+Run: uv run --script skills/capture-visualiser/scripts/capture_mcp.py   (stdio)
 
 Writes go only to the project open in Capture (the caller names it), dry_run is on by default,
 and every write returns a plan that capture_revert undoes. CAPTURE_WRITE_ONLY optionally limits names.

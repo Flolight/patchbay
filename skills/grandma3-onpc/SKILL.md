@@ -1,7 +1,7 @@
 ---
 name: grandma3-onpc
-description: Read and change a grandMA3 onPC show from an agent on this Mac, with Lua files sent over OSC, a read-only fixture probe (FID, patch, 3D position), the offline .show parser, and pointers to the proven show recipes. Use when asked to inspect a grandMA3 show (patch, groups, presets, cues, positions), run a Lua probe in onPC, compare the console with Capture or an MVR, or prepare a change to the open show. Do NOT use for Capture-only work (use capture-visualiser), for grandMA2, or to edit a show the user did not ask to change.
-license: Internal use.
+description: Read and change a grandMA3 onPC show from an agent on the same computer, with Lua files sent over OSC, a read-only fixture probe (FID, patch, 3D position), and proven show recipes. Use when asked to inspect a grandMA3 show (patch, groups, presets, cues, positions), run a Lua probe in onPC, compare the console with Capture or an MVR, or prepare a change to the open show. Do NOT use for Capture-only work (use capture-visualiser), for grandMA2, or to edit a show the user did not ask to change.
+license: Private repository, all rights reserved.
 compatibility: grandMA3 onPC 2.5.x on macOS. Scripts need Python 3 standard library only.
 allowed-tools: Read, Write, Bash
 ---
@@ -23,7 +23,7 @@ The agent drives onPC by writing a Lua file and sending `LuaFile "<path>"` to OS
 python3 scripts/run_lua.py /path/probe.lua --wait 20
 ```
 
-The Lua writes to the same path with `.txt` and ends with a line `DONE`. Exit 2 = onPC not listening on UDP 8000, 3 = timeout (usually a dialog open in onPC, which silently drops OSC commands). Setting up OSC (interface 127.0.0.1, Receive Command) and the popup traps are in the auto skill `auto/grandma3-onpc-osc-lua-automation`.
+The Lua writes to the same path with `.txt` and ends with a line `DONE`. Exit 2 = onPC not listening on UDP 8000, 3 = timeout (usually a dialog open in onPC, which silently drops OSC commands). Setup: in onPC, Menu > In & Out > OSC, add an entry on interface 127.0.0.1, port 8000, with Receive and Receive Command on. Close any open dialog before sending: onPC ignores OSC commands while a popup is open.
 
 ## Read the fixtures (read-only)
 
@@ -31,7 +31,7 @@ The probe walks `Patch().Stages > Fixtures` recursively and writes `fid, POSX, P
 
 ```bash
 D=$(mktemp -d)
-python3 ~/.kiro/skills/capture-visualiser/scripts/capture_ma3_sync.py --print-ma3-probe "$D/probe.txt" > "$D/probe.lua"
+python3 ../capture-visualiser/scripts/capture_ma3_sync.py --print-ma3-probe "$D/probe.txt" > "$D/probe.lua"
 python3 scripts/run_lua.py "$D/probe.lua"
 ```
 
@@ -50,4 +50,4 @@ When onPC is closed or busy, export the patch as MVR from grandMA3 (or read the 
 
 ## gma3-mcp (evaluated, not installed)
 
-[bdstark/gma3-mcp](https://github.com/bdstark/gma3-mcp) (MIT) is a full MCP server for onPC: patch, GDTF import, MVR import, 3D placement, groups, presets, recipes, cues, timecode, with read-back after each write. Checked 10 Dec 2026 at commit 9554b14: builds, 1,272 Node tests and the Lua tests pass offline; live-qualified on onPC 2.5.1.0 macOS (this Mac runs 2.5.1.1). It needs a Lua bridge plugin imported into the show (`Import Plugin Library ... At Plugin N`, listening on 127.0.0.1:9800, no auth, loopback only), so installing it changes the show: try it on a copy, with the user's approval, never during a show week. Until then, use the Lua-over-OSC route above.
+[bdstark/gma3-mcp](https://github.com/bdstark/gma3-mcp) (MIT) is a full MCP server for onPC: patch, GDTF import, MVR import, 3D placement, groups, presets, recipes, cues, timecode, with read-back after each write. Checked 10 Dec 2026 at commit 9554b14: builds, 1,272 Node tests and the Lua tests pass offline; live-qualified on onPC 2.5.1.0 macOS (our tests ran on 2.5.1.1). It needs a Lua bridge plugin imported into the show (`Import Plugin Library ... At Plugin N`, listening on 127.0.0.1:9800, no auth, loopback only), so installing it changes the show: try it on a copy, with the user's approval, never during a show week. Until then, use the Lua-over-OSC route above.
