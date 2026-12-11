@@ -34,7 +34,9 @@ from capture_formats import read_any  # noqa: E402
 
 SYNC_SCRIPT = HERE / "capture_ma3_sync.py"
 SDMX = [1, 2]
-_server = MCPServer("capture")
+__version__ = "0.1.0"
+
+_server = MCPServer("capture", version=__version__)
 
 
 class _Tools:

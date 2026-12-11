@@ -1,5 +1,7 @@
 # 💡 patchbay
 
+[![tests](https://github.com/Flolight/patchbay/actions/workflows/tests.yml/badge.svg)](https://github.com/Flolight/patchbay/actions/workflows/tests.yml) ![version](https://img.shields.io/badge/version-0.1.0-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+
 **Let a coding agent work on your lighting show in the Capture visualiser and grandMA3 onPC.**
 
 Two agent skills and one MCP server. With them, an agent such as Kiro, Claude Code or any other MCP client can read the rig, fix Channel IDs and patch, move fixtures, check that Capture and the console agree, and grab a picture of the 3D view. Every change to Capture is shown as a plan before it is applied, and it can be reverted.
@@ -98,14 +100,17 @@ The tools never edit `.c2p` files. Exports and imports stay as clicks for you, a
 - **Capture accepts one console peer at a time.** While the MCP server holds the link, the command-line tool gets no answer, and the other way round.
 - **Patch needs universes announced.** The tools announce the universes (SDMX/UNam) so that Capture reports the patch and accepts patch changes. They send no DMX levels, so nothing goes dark.
 - **Live view** needs one Capture view set to *Live*. The image size is capped at the size of that view.
+- **Use it on a trusted show network only.** CITP/CAEX has no authentication: any machine on the network that can reach Capture can change the project, and finding Capture means listening on UDP 4809 on every interface, because CITP discovery uses multicast. The grandMA3 OSC input on 127.0.0.1 is reachable only from the same computer.
+- **macOS is the tested platform.** The offline tests also run on Linux in CI. Capture and onPC exist on Windows, but these tools have not been tried there yet: feedback welcome.
 
 ## 🧪 Tests
 
 ```bash
 python3 -m unittest discover -s skills/capture-visualiser/tests -v
+python3 -m unittest discover -s skills/grandma3-onpc/tests -v
 ```
 
-The tests run offline against a fake Capture that reproduces what we observed on the real one.
+The tests run offline: the Capture tests against a fake Capture that reproduces what we observed on the real one, the grandMA3 tests against a fake onPC that answers OSC. [CI](.github/workflows/tests.yml) runs them on macOS and Linux with Python 3.11 to 3.13, and checks that the MCP server starts. Changes are listed in the [CHANGELOG](CHANGELOG.md).
 
 **Tested with:** Capture 2026.1.8 and grandMA3 onPC 2.5.1.1 on macOS.
 
