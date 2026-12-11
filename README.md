@@ -119,4 +119,9 @@ The tests run offline against a fake Capture that reproduces what we observed on
 
 ---
 
-<sub>Not affiliated with Capture Sweden or MA Lighting. Capture and grandMA3 are trademarks of their owners. Private repository, all rights reserved.</sub>
+## ⚖️ License and trademarks
+
+- Code and docs: [MIT](LICENSE).
+- **Not affiliated with, endorsed or supported by Capture Sweden AB or MA Lighting Technology GmbH.** Capture is a trademark of Capture Sweden AB; MA Lighting, grandMA3 and onPC are trademarks of MA Lighting Technology GmbH. The names are used only to say what these tools work with.
+- These tools contain no code, binaries or files from Capture or grandMA3. They talk to them only through documented interfaces: CITP/CAEX and the CAPTURE_model glTF extension, which Capture Sweden publishes for third-party integration, and the OSC input and Lua plugin API built into grandMA3. They never read or write Capture's `.c2p` project files or grandMA3 `.show` files.
+- You need your own licensed copy of Capture and grandMA3 onPC, used under their own licence terms.

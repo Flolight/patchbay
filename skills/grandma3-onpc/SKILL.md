@@ -1,7 +1,7 @@
 ---
 name: grandma3-onpc
 description: Read and change a grandMA3 onPC show from an agent on the same computer, with Lua files sent over OSC, a read-only fixture probe (FID, patch, 3D position), and proven show recipes. Use when asked to inspect a grandMA3 show (patch, groups, presets, cues, positions), run a Lua probe in onPC, compare the console with Capture or an MVR, or prepare a change to the open show. Do NOT use for Capture-only work (use capture-visualiser), for grandMA2, or to edit a show the user did not ask to change.
-license: Private repository, all rights reserved.
+license: MIT
 compatibility: grandMA3 onPC 2.5.x on macOS. Scripts need Python 3 standard library only.
 allowed-tools: Read, Write, Bash
 ---

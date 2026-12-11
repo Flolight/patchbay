@@ -1,7 +1,7 @@
 ---
 name: capture-visualiser
 description: Read, check and edit lighting projects in the Capture visualiser (capture.se, Capture 2026) through its file exports and its CITP/CAEX network link, and compare them with a grandMA3 show. Use when asked to read a Capture project's fixtures, set channels/FIDs, DMX addresses or positions in Capture, select fixtures or grab the 3D view in Capture, build an Import Fixture Data CSV, export or check an MVR or glTF from Capture, compare Capture with an earlier MVR or with a grandMA3 patch and positions, or find which Capture menu does an export or import (English or French UI). Do NOT use to edit .c2p files directly (proprietary, never touch the bytes), for grandMA3-only show work, or for Vectorworks/WYSIWYG/Depence.
-license: Private repository, all rights reserved.
+license: MIT
 compatibility: Capture 2026.1.x on macOS. Scripts need Python 3 standard library only; the MCP server runs with uv.
 allowed-tools: Read, Write, Bash
 ---
